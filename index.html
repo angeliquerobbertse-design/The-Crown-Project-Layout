@@ -1,23 +1,8 @@
 <!DOCTYPE html>
-<!--
-  ═══════════════════════════════════════════════════════════════
-  THE CROWN PROJECT — Interactive Prototype v1 · Celebrating Every Crown
-  Self-contained single file. Open directly in Chrome.
-
-  TYPE      Arial throughout. Regular and Bold only, so hierarchy comes
-            from weight, size and tracking — display elements are 700.
-  PALETTE   Blue + white from the community titles. Gold is the ONE
-            additional colour: it never structures, it only celebrates.
-  NAV       Rail carries SHORT labels; full title on data-full (mobile
-            drawer + tooltip) and as the H1 on each hub page.
-  MARKUP    Several components use <span> as a structural wrapper so they
-            can sit inside <button>/<a> without invalid nesting. Any span
-            acting as a block declares display:block explicitly — see
-            section 11. Keep that rule when adding components.
-
-  Console, bottom right: Season / Commercial / Spec / Viewport
-  ═══════════════════════════════════════════════════════════════
--->
+<!-- THE CROWN PROJECT — Prototype v2. A/B look toggle in header re-skins the whole hub.
+     Nav: Home / Heritage & Identity / Little Crowns / Hair Hub / King's Corner /
+     Rooted in Tradition / Find a Stylist / Community / Watch / Marketplace / Events.
+     Modular sections (data-spec labels). Placeholders show live pixel size. -->
 <html lang="en-ZA">
 <head>
 <meta charset="UTF-8">
@@ -108,16 +93,16 @@
 
 /* Per-theme identity. Each topic page is its own world,
    still inside one design system. */
-[data-theme="heritage"]   { --accent:#1F5FA8; --accent-deep:#123E70; --accent-soft:#A9CBEA; --tint:#EDF4FB; }
-[data-theme="protect"]    { --accent:#12566E; --accent-deep:#0A3646; --accent-soft:#9FC8D6; --tint:#E9F3F7; }
-[data-theme="little"]     { --accent:#4A8FD4; --accent-deep:#22608F; --accent-soft:#BEDCF3; --tint:#F0F7FE; }
-[data-theme="generations"]{ --accent:#2A3F77; --accent-deep:#18264C; --accent-soft:#B0BCDF; --tint:#EEF0F9; }
-[data-theme="confidence"] { --accent:#0E6E86; --accent-deep:#084553; --accent-soft:#9CD1DE; --tint:#E9F5F8; }
-[data-theme="healthy"]    { --accent:#2C6E8F; --accent-deep:#17455C; --accent-soft:#A8CBDD; --tint:#ECF4F8; }
-[data-theme="products"]   { --accent:#1B4B7A; --accent-deep:#0F3153; --accent-soft:#A6C3DE; --tint:#EDF2F8; }
-[data-theme="salons"]     { --accent:#0B2A4A; --accent-deep:#061B31; --accent-soft:#9FB6CC; --tint:#EBF0F5; }
-[data-theme="community"]  { --accent:#2E5E9E; --accent-deep:#1A3C6B; --accent-soft:#B2CBE9; --tint:#EFF4FB; }
-[data-theme="videos"]     { --accent:#17334F; --accent-deep:#0C1E30; --accent-soft:#A3B6C9; --tint:#ECEFF4; }
+[data-theme="heritage"] { --accent:#1F5FA8; --accent-deep:#123E70; --accent-soft:#A9CBEA; --tint:#EDF4FB; }
+[data-theme="little"]    { --accent:#4A8FD4; --accent-deep:#22608F; --accent-soft:#BEDCF3; --tint:#F0F7FE; }
+[data-theme="hairhub"]   { --accent:#12566E; --accent-deep:#0A3646; --accent-soft:#9FC8D6; --tint:#E9F3F7; }
+[data-theme="kings"]     { --accent:#17334F; --accent-deep:#0C1E30; --accent-soft:#A3B6C9; --tint:#ECEFF4; }
+[data-theme="tradition"] { --accent:#2C6E8F; --accent-deep:#17455C; --accent-soft:#A8CBDD; --tint:#ECF4F8; }
+[data-theme="stylist"]   { --accent:#0B2A4A; --accent-deep:#061B31; --accent-soft:#9FB6CC; --tint:#EBF0F5; }
+[data-theme="community"] { --accent:#2E5E9E; --accent-deep:#1A3C6B; --accent-soft:#B2CBE9; --tint:#EFF4FB; }
+[data-theme="watch"]     { --accent:#17334F; --accent-deep:#0C1E30; --accent-soft:#A3B6C9; --tint:#ECEFF4; }
+[data-theme="market"]    { --accent:#1B4B7A; --accent-deep:#0F3153; --accent-soft:#A6C3DE; --tint:#EDF2F8; }
+[data-theme="events"]    { --accent:#0E6E86; --accent-deep:#084553; --accent-soft:#9CD1DE; --tint:#E9F5F8; }
 
 /* ─────────────── 2. RESET & BASE ─────────────── */
 *,*::before,*::after{ box-sizing:border-box; }
@@ -265,9 +250,9 @@ body.drawer-open .drawer::before{ opacity:1; }
 body.drawer-open .drawer__panel{ transform:none; }
 .drawer__eyebrow{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); font-weight:800; margin-bottom:14px; }
 .drawer__nav{ display:flex; flex-direction:column; }
-.drawer__nav a{ font-family:var(--display); font-size:26px; font-weight:600; padding:13px 0; border-bottom:1px solid var(--line-2); transition:.2s; display:flex; justify-content:space-between; align-items:center; }
+.drawer__nav a{ font-family:var(--display); font-size:26px; font-weight:600; padding:13px 0; border-bottom:1px solid var(--line-2); transition:transform .2s var(--ease), color .2s; display:flex; justify-content:space-between; align-items:center; }
 .drawer__nav a i{ font-size:13px; opacity:.3; transition:.2s; }
-.drawer__nav a:hover{ color:var(--accent); padding-left:8px; }
+.drawer__nav a:hover{ color:var(--accent); transform:translateX(8px); }
 .drawer__nav a:hover i{ opacity:1; transform:translateX(4px); }
 .drawer__nav a.is-active{ color:var(--accent); }
 .drawer__foot{ margin-top:auto; padding-top:28px; display:grid; gap:10px; }
@@ -323,10 +308,11 @@ body.search-open .searchlayer{ opacity:1; visibility:visible; }
 .ph--ratio{ aspect-ratio:16/9; height:auto; }
 .ph--square{ aspect-ratio:1/1; height:auto; }
 .ph canvas,.ph svg.phart{ width:100%; height:100%; object-fit:cover; display:block; }
-.ph__tag{ position:absolute; left:10px; bottom:10px; z-index:3; background:rgba(11,42,74,.72);
+.ph__tag{ position:absolute; left:10px; bottom:10px; z-index:3; background:rgba(11,42,74,.82);
   color:#fff; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:800;
   padding:5px 10px; border-radius:100px; backdrop-filter:blur(4px); opacity:0; transition:.25s; pointer-events:none; }
 .ph:hover .ph__tag{ opacity:1; }
+.ph__dim{ font-weight:800; color:var(--gold-soft); }
 .ph--arch{ border-radius:var(--arch); }
 .ph::after{ content:""; position:absolute; inset:0; z-index:2;
   background:linear-gradient(180deg,transparent 42%,rgba(11,42,74,.42)); opacity:0; transition:.4s; }
@@ -505,8 +491,8 @@ body.modal-open .modal__box{ opacity:1; transform:translate(-50%,-50%) scale(1);
 
 /* ── STORY LIST (Most read / Trending) ── */
 .list{ display:grid; gap:2px; }
-.list__row{ display:flex; gap:18px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line-2); transition:.24s; }
-.list__row:hover{ padding-left:8px; }
+.list__row{ display:flex; gap:18px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line-2); transition:transform .24s var(--ease); }
+.list__row:hover{ transform:translateX(8px); }
 .list__b{ flex:1; min-width:0; }
 .list__n{ font-family:var(--display); font-size:34px; font-weight:600; color:var(--gold); opacity:.55; width:44px; flex:none; line-height:1; }
 .list__row:hover .list__n{ opacity:1; }
@@ -797,8 +783,8 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
 .foot__cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
 .foot__cols h5{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-soft);
   margin:0 0 14px; font-weight:800; }
-.foot__cols a{ display:block; font-size:14px; padding:5px 0; transition:.2s; }
-.foot__cols a:hover{ color:var(--paper); padding-left:5px; }
+.foot__cols a{ display:block; font-size:14px; padding:5px 0; transition:transform .2s var(--ease), color .2s; }
+.foot__cols a:hover{ color:var(--paper); transform:translateX(5px); }
 .foot__strip{ border-top:1px solid rgba(255,255,255,.12); }
 .foot__partners{ max-width:var(--maxw); margin-inline:auto; padding:22px max(var(--gut), env(safe-area-inset-left, 0px));
   display:flex; align-items:center; gap:clamp(16px,3vw,42px); flex-wrap:wrap; }
@@ -989,6 +975,191 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
 .ad b, .ad span,
 .logo__txt strong, .logo__txt em{ display:block; }
 
+/* ═══════════════════════════════════════════════════════════════
+   12. THE A/B LOOK-AND-FEEL SYSTEM
+   Two design options as skins over one build. The toggle sets
+   data-look="a" (Light & Airy) or data-look="b" (Bold & Modern)
+   on <html>. Everything below re-skins from that single attribute.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Toggle control in the masthead ── */
+.themetgl{ display:inline-flex; padding:3px; border-radius:100px; background:var(--paper-3);
+  border:1px solid var(--line); gap:2px; }
+.themetgl__opt{ font-size:11.5px; font-weight:800; letter-spacing:.03em; padding:6px 12px;
+  border-radius:100px; color:var(--ink-3); transition:.24s var(--ease); white-space:nowrap; }
+.themetgl__opt.is-on{ background:var(--ink); color:var(--paper); }
+[data-look="b"] .themetgl__opt.is-on{ background:var(--gold); color:#0B2A4A; }
+
+/* ═══════════ NEW HERO (shared skeleton) ═══════════ */
+.chero{ position:relative; overflow:hidden; padding:clamp(28px,4vw,60px) 0 clamp(34px,4vw,72px); }
+.chero__in{ position:relative; display:grid; grid-template-columns:0.92fr 1.08fr;
+  gap:clamp(24px,3vw,54px); align-items:center; z-index:2; }
+.chero__copy{ max-width:560px; }
+.chero__eyebrow{ font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:18px; }
+.chero__h1{ font-size:clamp(38px,5.4vw,74px); line-height:1.0; letter-spacing:-.03em; margin-bottom:20px; }
+.chero__h1 em{ font-style:italic; color:var(--accent); }
+.chero__lede{ font-size:clamp(16px,1.4vw,18.5px); color:var(--ink-2); max-width:44ch; margin-bottom:26px; }
+.chero__cta{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+
+.chero__art{ position:relative; }
+.chero__img{ position:relative; aspect-ratio:9/7; border-radius:var(--r-l); overflow:hidden; z-index:1; }
+.chero__halo{ position:absolute; z-index:0; }
+.chero__deco{ position:absolute; z-index:1; pointer-events:none; }
+.chero__deco--scribble{ width:120px; color:var(--accent); }
+.chero__deco--dots{ width:120px; color:var(--gold); }
+
+/* Four feature tiles */
+.chero__tiles{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.ctile{ display:flex; flex-direction:column; gap:6px; padding:16px 15px; border-radius:var(--r-m);
+  transition:.3s var(--ease); position:relative; }
+.ctile__ic{ width:34px; height:34px; display:grid; place-items:center; color:var(--accent); font-size:16px; margin-bottom:4px; }
+.ctile__h{ font-size:14.5px; font-weight:800; line-height:1.15; }
+.ctile__c{ font-size:12px; color:var(--ink-3); line-height:1.4; }
+.ctile:hover{ transform:translateY(-4px); }
+
+/* ═══════════ OPTION A — LIGHT & AIRY ═══════════
+   Pale field, navy type, cutout portrait over a soft circle,
+   teal + gold scribble/dot accents, white tiles overlapping the image. */
+[data-look="a"] .chero{ background:linear-gradient(150deg,var(--tint) 0%,var(--paper) 55%); }
+[data-look="a"] .chero__halo{ width:80%; aspect-ratio:1; right:2%; top:2%;
+  background:radial-gradient(circle,var(--accent-soft) 0%,transparent 68%); opacity:.6; }
+[data-look="a"] .chero__deco--scribble{ left:-8px; top:36%; }
+[data-look="a"] .chero__deco--dots{ right:-6px; top:20%; }
+[data-look="a"] .chero__img{ border-radius:999px 999px 20px 20px; aspect-ratio:10/8; }
+[data-look="a"] .chero__tiles{ position:relative; margin-top:-58px; z-index:3; padding:0 6px; }
+[data-look="a"] .ctile{ background:var(--paper); box-shadow:var(--shadow-m); text-align:center; align-items:center; }
+[data-look="a"] .ctile__c{ text-align:center; }
+
+/* ═══════════ OPTION B — BOLD & MODERN ═══════════
+   Dark navy hero, sliced full-bleed portrait band, gold headline accent,
+   feature tiles become a divider bar UNDER the hero. */
+[data-look="b"] .chero{ background:var(--ink); color:var(--paper-2);
+  padding-bottom:0; }
+[data-look="b"] .chero__in{ grid-template-columns:0.86fr 1.14fr; gap:clamp(20px,2.4vw,40px); align-items:stretch; }
+[data-look="b"] .chero__copy{ align-self:center; padding:clamp(20px,3vw,40px) 0; }
+[data-look="b"] .chero__eyebrow{ color:var(--gold); }
+[data-look="b"] .chero__h1{ text-transform:uppercase; letter-spacing:-.02em; color:var(--paper); }
+[data-look="b"] .chero__h1 em{ font-style:normal; color:var(--gold); }
+[data-look="b"] .chero__lede{ color:rgba(255,255,255,.72); }
+[data-look="b"] .chero__img{ border-radius:0; aspect-ratio:auto; height:100%; min-height:360px;
+  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%); }
+[data-look="b"] .chero__halo{ display:none; }
+[data-look="b"] .chero__deco--scribble{ left:38%; bottom:14%; color:var(--gold); opacity:.6; }
+[data-look="b"] .chero__deco--dots{ right:2%; bottom:8%; color:var(--accent-soft); }
+[data-look="b"] .btn--solid{ background:var(--gold); color:#0B2A4A; }
+[data-look="b"] .btn--solid:hover{ background:#fff; }
+[data-look="b"] .btn--ghost{ border-color:rgba(255,255,255,.4); color:#fff; }
+[data-look="b"] .btn--ghost:hover{ background:#fff; color:var(--ink); border-color:#fff; }
+[data-look="b"] .btn--link{ color:#fff; }
+/* Tiles drop below the hero as a bordered divider bar */
+[data-look="b"] .chero__tiles{ grid-column:1 / -1; grid-template-columns:repeat(8,1fr);
+  margin-top:0; padding:18px 0 4px; border-top:1px solid rgba(255,255,255,.14);
+  background:var(--ink); position:relative; }
+[data-look="b"] .chero__in{ padding-bottom:0; }
+[data-look="b"] .ctile{ flex-direction:row; align-items:center; gap:11px; padding:12px 14px;
+  border-right:1px solid rgba(255,255,255,.12); border-radius:0; }
+[data-look="b"] .chero__tiles .ctile:nth-child(4){ border-right:0; }
+[data-look="b"] .ctile__ic{ margin-bottom:0; color:var(--gold); flex:none; }
+[data-look="b"] .ctile__h{ color:var(--paper); }
+[data-look="b"] .ctile__c{ color:rgba(255,255,255,.6); }
+[data-look="b"] .ctile:hover{ background:rgba(255,255,255,.05); transform:none; }
+/* B mode only shows 4 tiles but reserves 8-col grid so they sit left; add spacer */
+[data-look="b"] .chero__tiles::after{ content:""; grid-column:span 4; }
+
+/* Link button variant used for Subscribe */
+.btn--link{ background:none; padding:13px 12px; color:var(--accent); }
+.btn--link:hover{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+
+/* Masthead reacts to look B: dark bar already dark; light B nav band */
+[data-look="b"] .mast{ background:rgba(11,42,74,.92); border-bottom-color:rgba(255,255,255,.12); }
+[data-look="b"] .mast.is-stuck{ box-shadow:0 10px 30px -20px rgba(0,0,0,.6); }
+[data-look="b"] .logo__txt strong{ color:var(--paper); }
+[data-look="b"] .logo__txt em{ color:var(--gold-soft); }
+[data-look="b"] .mast__now{ color:rgba(255,255,255,.6); }
+[data-look="b"] .mast__now b{ color:var(--gold-soft); }
+[data-look="b"] .nav a{ color:rgba(255,255,255,.82); }
+[data-look="b"] .nav a:hover{ background:rgba(255,255,255,.1); color:#fff; }
+[data-look="b"] .nav a.is-active{ background:var(--gold); color:#0B2A4A; }
+[data-look="b"] .navrow{ border-top-color:rgba(255,255,255,.1); }
+[data-look="b"] .navrow::before{ background:linear-gradient(90deg,#0B2A4A 30%,transparent); }
+[data-look="b"] .navrow::after{ background:linear-gradient(270deg,#0B2A4A 30%,transparent); }
+[data-look="b"] .iconbtn{ border-color:rgba(255,255,255,.22); color:#fff; }
+[data-look="b"] .iconbtn:hover{ background:#fff; color:var(--ink); }
+[data-look="b"] .iconbtn--fill{ background:var(--gold); color:#0B2A4A; }
+[data-look="b"] .iconbtn--fill:hover{ background:#fff; }
+[data-look="b"] .themetgl{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.2); }
+[data-look="b"] .themetgl__opt{ color:rgba(255,255,255,.7); }
+[data-look="b"] .navarrow{ background:var(--ink); color:#fff; border-color:rgba(255,255,255,.3); }
+
+/* ── Hero responsive ── */
+@media (max-width:1080px){
+  .chero__in{ grid-template-columns:1fr; }
+  [data-look="b"] .chero__in{ grid-template-columns:1fr; }
+  [data-look="a"] .chero__tiles{ margin-top:16px; grid-template-columns:repeat(2,1fr); }
+  [data-look="b"] .chero__img{ clip-path:none; min-height:280px; }
+  [data-look="b"] .chero__tiles{ grid-template-columns:repeat(2,1fr); }
+  [data-look="b"] .chero__tiles::after{ display:none; }
+  [data-look="b"] .ctile:nth-child(2){ border-right:0; }
+  .chero__deco{ display:none; }
+}
+@media (max-width:520px){
+  .chero__tiles{ grid-template-columns:1fr 1fr !important; }
+  .chero__h1{ font-size:clamp(32px,10vw,44px); }
+}
+
+/* ── Social share row ── */
+.sharerow{ display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.sharerow__l{ font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-right:2px; }
+.sharebtn{ width:36px; height:36px; border-radius:100px; border:1.4px solid var(--line);
+  display:grid; place-items:center; color:var(--ink-2); font-size:14px; transition:.22s var(--ease); }
+.sharebtn:hover{ background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-2px); }
+[data-look="b"] .sharebtn:hover{ background:var(--gold); color:#0B2A4A; border-color:var(--gold); }
+
+/* ── Home lead: compact featured + pick list (replaces the big spread) ── */
+.homelead{ display:grid; grid-template-columns:1.5fr 1fr; gap:clamp(20px,2.6vw,40px); align-items:start; }
+.homelead__main{ display:flex; flex-direction:column; border-radius:var(--r-l); overflow:hidden;
+  background:var(--paper); box-shadow:var(--shadow-s);
+  transition:box-shadow .35s var(--ease), transform .35s var(--ease);
+  transform:translateZ(0); will-change:transform; }
+.homelead__main:hover{ box-shadow:var(--shadow-m); transform:translateY(-3px); }
+.homelead__img{ aspect-ratio:16/9; }
+.homelead__body{ padding:20px 22px 24px; display:flex; flex-direction:column; gap:9px; }
+.homelead__kick{ font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); }
+.homelead__t{ font-size:clamp(22px,2.6vw,32px); font-weight:700; line-height:1.12; letter-spacing:-.02em; }
+.homelead__ex{ font-size:15px; color:var(--ink-3); line-height:1.55; }
+.homelead__meta{ font-size:12.5px; color:var(--ink-3); margin-top:2px; }
+.homelead__side{ display:flex; flex-direction:column; gap:2px; }
+.minirow{ display:flex; gap:13px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line-2);
+  transition:transform .2s var(--ease); }
+.minirow:hover{ transform:translateX(6px); }
+.minirow__img{ width:60px; height:60px; border-radius:10px; overflow:hidden; flex:none; }
+.minirow__k{ display:block; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-deep); margin-bottom:3px; }
+.minirow__t{ display:block; font-size:14.5px; font-weight:700; line-height:1.24; }
+.sec--flushtop{ padding-top:clamp(30px,3.4vw,50px); }
+[data-look="b"] .homelead__main{ background:var(--paper); }
+@media (max-width:860px){ .homelead{ grid-template-columns:1fr; } }
+
+/* ══════ MOBILE DENSITY PASS — most readers are on phones ══════ */
+@media (max-width:760px){
+  .sec{ padding:clamp(30px,7vw,44px) 0; }
+  .sechead{ margin-bottom:20px; }
+  .homelead__img{ aspect-ratio:16/10; }
+  .minirow__img{ width:52px; height:52px; }
+  /* Rails already scroll; tighten their cards */
+  .rail__track{ grid-auto-columns:minmax(230px,78%); }
+  .g3,.g4{ gap:14px; }
+  /* Hero tiles: 2-up, compact */
+  .chero{ padding-top:18px; }
+  .chero__lede{ margin-bottom:20px; }
+  /* Collapse some heavy sections to a single rail on phones handled per-section */
+  .spread__meta{ flex-wrap:wrap; }
+}
+
+
+/* Placeholder size chips: always visible in developer Spec mode */
+body.spec .ph__tag{ opacity:1; }
+
 </style>
 </head>
 <body>
@@ -1031,6 +1202,10 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
     <p class="mast__now" id="mastNow"></p>
 
     <div class="mast__act">
+      <button class="themetgl" id="themeToggle" aria-label="Switch look and feel" title="Switch between the two design options">
+        <span class="themetgl__opt is-on" data-look="a">A · Light</span>
+        <span class="themetgl__opt" data-look="b">B · Bold</span>
+      </button>
       <button class="iconbtn" id="btnSearch" aria-label="Search The Crown Project"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button class="iconbtn iconbtn--fill" id="btnShare"><i class="fa-solid fa-feather"></i><span>Share your crown</span></button>
       <button class="iconbtn burger" id="btnBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -1040,18 +1215,17 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
   <div class="navrow">
     <nav class="nav" id="nav" aria-label="Primary">
      <span class="nav__inner">
-      <a href="#/" data-route="/" data-full="Home" title="Home">Home</a>
-      <a href="#/t/heritage" data-route="/t/heritage" data-full="My Hair, My Heritage" title="My Hair, My Heritage">Heritage</a>
-      <a href="#/t/protect" data-route="/t/protect" data-full="Protect Your Crown" title="Protect Your Crown">Protect</a>
-      <a href="#/t/little" data-route="/t/little" data-full="Little Crowns" title="Little Crowns">Little Crowns</a>
-      <a href="#/t/generations" data-route="/t/generations" data-full="Generations of Beauty" title="Generations of Beauty">Generations</a>
-      <a href="#/t/confidence" data-route="/t/confidence" data-full="Crowned with Confidence" title="Crowned with Confidence">Confidence</a>
-      <a href="#/t/healthy" data-route="/t/healthy" data-full="Healthy Hair Starts Here" title="Healthy Hair Starts Here">Healthy Hair</a>
-      <span class="nav__sep" aria-hidden="true"></span>
-      <a href="#/products" data-route="/products" data-full="Product Guide" title="Product Guide">Products</a>
-      <a href="#/salons" data-route="/salons" data-full="Salon Finder" title="Salon Finder">Salons</a>
-      <a href="#/community" data-route="/community" data-full="Community" title="Community">Community</a>
-      <a href="#/videos" data-route="/videos" data-full="Videos" title="Videos">Videos</a>
+      <a href="#/" data-route="/" data-full="Home">Home</a>
+      <a href="#/t/heritage" data-route="/t/heritage" data-full="Heritage &amp; Identity">Heritage &amp; Identity</a>
+      <a href="#/t/little" data-route="/t/little" data-full="Little Crowns">Little Crowns</a>
+      <a href="#/t/hairhub" data-route="/t/hairhub" data-full="Hair Hub">Hair Hub</a>
+      <a href="#/t/kings" data-route="/t/kings" data-full="King&#39;s Corner">King&#39;s Corner</a>
+      <a href="#/t/tradition" data-route="/t/tradition" data-full="Rooted in Tradition">Rooted in Tradition</a>
+      <a href="#/stylist" data-route="/stylist" data-full="Find a Stylist">Find a Stylist</a>
+      <a href="#/community" data-route="/community" data-full="Community">Community</a>
+      <a href="#/watch" data-route="/watch" data-full="Watch">Watch</a>
+      <a href="#/market" data-route="/market" data-full="Marketplace">Marketplace</a>
+      <a href="#/events" data-route="/events" data-full="Events">Events</a>
      </span>
     </nav>
     <button class="navarrow navarrow--l" id="navPrev" aria-label="Scroll navigation left"><i class="fa-solid fa-chevron-left"></i></button>
@@ -1064,7 +1238,7 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
 <!-- ══════════════ MOBILE DRAWER ══════════════ -->
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__panel">
-    <p class="drawer__eyebrow">Explore the platform</p>
+    <p class="drawer__eyebrow">Explore The Crown Project</p>
     <nav class="drawer__nav" id="drawerNav" aria-label="Mobile"></nav>
     <div class="drawer__foot">
       <button class="btn btn--solid" data-open="submit"><i class="fa-solid fa-feather"></i> Share your crown</button>
@@ -1078,10 +1252,10 @@ body.vp-mobile #app,body.vp-mobile .mast,body.vp-mobile .pubbar,body.vp-mobile .
   <div class="searchlayer__in">
     <label class="searchlayer__field">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="searchInput" placeholder="Search stories, products, salons, experts…" autocomplete="off">
+      <input type="search" id="searchInput" placeholder="Search stories, hair type, stylists, remedies…" autocomplete="off">
       <button class="searchlayer__close" id="btnSearchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
     </label>
-    <div class="searchlayer__hint">Try: <button data-q="locs">locs</button><button data-q="scalp">scalp</button><button data-q="braids">braids</button><button data-q="kids">kids</button><button data-q="gogo">gogo</button></div>
+    <div class="searchlayer__hint">Try: <button data-q="locs">locs</button><button data-q="fade">fades</button><button data-q="braids">braids</button><button data-q="4c">hair type</button><button data-q="stylist">find a stylist</button><button data-q="remedy">remedies</button></div>
     <div class="searchlayer__res" id="searchRes"></div>
   </div>
 </div>
@@ -1216,10 +1390,18 @@ function ph(seed, label = 'Photography', cls = '') {
         `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${a}" stroke-width=".7" opacity=".55"/>`).join('')}
       <path d="M-10 78 Q 30 ${52 + (h % 20)} 60 74 T 130 66" fill="none" stroke="${a}" stroke-width="1.1" opacity=".4"/>
     </svg>
-    <span class="ph__tag">${esc(label)}</span>
+    <span class="ph__tag"><span class="ph__dim" data-dim>—</span>${label ? ' · ' + esc(label) : ''}</span>
   </span>`;
 }
 const avatar = seed => `<span class="avatar">${ph(seed, 'Portrait')}</span>`;
+
+/* Decorative marks from the design references: teal scribble + gold dot-grid */
+const scribble = () => `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${[0,1,2,3,4].map(i=>`<path d="M8 ${20+i*13} C 34 ${8+i*13}, 46 ${30+i*13}, 72 ${18+i*13} S 108 ${10+i*13}, 116 ${24+i*13}"
+    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="${0.5+i*0.1}"/>`).join('')}</svg>`;
+const dots = () => `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  ${Array.from({length:7},(_ ,r)=>Array.from({length:7},(_ ,c)=>
+    `<circle cx="${8+c*17}" cy="${8+r*17}" r="2.4" fill="currentColor" opacity="${0.25+((r+c)%5)*0.14}"/>`).join('')).join('')}</svg>`;
 
 /* ─────────────── 2. CONTENT MODEL ─────────────── */
 
@@ -1227,47 +1409,40 @@ const avatar = seed => `<span class="avatar">${ph(seed, 'Portrait')}</span>`;
    The spine of the platform. Add an object → a new hub exists.
    `window` drives which theme is featured on the homepage each month. */
 const THEMES = [
-  { id:'heritage', slug:'/t/heritage', nav:'My Hair, My Heritage',
-    h1:'My Hair,<br><em>My Heritage</em>', months:'September', window:'Heritage Month',
+  { id:'heritage', slug:'/t/heritage', nav:'Heritage & Identity', short:'Heritage & Identity',
+    h1:'Heritage<br><em>&amp; Identity</em>', window:'Heritage Month', months:'September',
     kicker:'The stories our hair carries',
-    lede:'Every braid pattern is a map. Every headwrap is an inheritance. This is where South Africans tell the story of where their hair comes from — and who taught them to care for it.',
-    hero:'thero--split', accentName:'Terracotta',
-    pillars:['Family traditions','Braiding heritage','Headwrap stories','Ancestral care'] },
+    lede:'History, generations and graceful greys. Where South Africans tell the story of where their hair comes from — the braid patterns, the headwraps, the wisdom handed down a bathroom mirror.',
+    hero:'thero--split',
+    pillars:['History','Generations','Graceful greys','Headwrap stories'] },
 
-  { id:'protect', slug:'/t/protect', nav:'Protect Your Crown',
-    h1:'Protect<br>Your <em>Crown</em>', months:'May – July', window:'Winter Care',
-    kicker:'Cold months, covered crowns',
-    lede:'Protective styling is not a trend here — it is a season. Braids, twists, wigs, weaves and locs, plus the honest advice on how to wear them without paying for it later.',
-    hero:'thero--bleed', accentName:'Forest',
-    pillars:['Protective styles','Winter scalp','Take-down care','Edges & tension'] },
-
-  { id:'little', slug:'/t/little', nav:'Little Crowns',
-    h1:'Little<br><em>Crowns</em>', months:'January & July', window:'Back to School',
+  { id:'little', slug:'/t/little', nav:'Little Crowns', short:'Little Crowns',
+    h1:'Little<br><em>Crowns</em>', window:'Back to School', months:'January & July',
     kicker:'Wash day, homework, school photos',
-    lede:'For parents at the bathroom basin on a Sunday night. Gentle routines, school-ready styles, detangling without tears, and the confidence conversation that starts young.',
-    hero:'thero--stack', accentName:'Soft gold',
+    lede:'The kids\' hair corner. Gentle routines for parents at the bathroom basin, school-ready styles, detangling without tears, and the confidence conversation that starts young.',
+    hero:'thero--stack',
     pillars:['Wash day with kids','School styles','Tender heads','Confidence from young'] },
 
-  { id:'generations', slug:'/t/generations', nav:'Generations of Beauty',
-    h1:'Generations<br>of <em>Beauty</em>', months:'April', window:'Family Month',
-    kicker:'Gogo, mama, me',
-    lede:'Three generations, one bathroom mirror. The recipes, the rituals, the arguments about relaxer, and the wisdom that skipped a generation and came back.',
-    hero:'thero--offset', accentName:'Plum',
-    pillars:['Gogo\'s remedies','Mother & daughter','Grey with grace','Then & now'] },
+  { id:'hairhub', slug:'/t/hairhub', nav:'Hair Hub', short:'Hair Hub',
+    h1:'The<br><em>Hair Hub</em>', window:'Always on', months:'Evergreen',
+    kicker:'Care tips, routines & expert advice',
+    lede:'Your everyday care headquarters. Protective styling 101, tips from professionals, community crown stories, a natural-hair playground and endless style inspiration.',
+    hero:'thero--bleed',
+    pillars:['Protect your crown','Protective styling 101','Style inspiration','Natural-hair playground'] },
 
-  { id:'confidence', slug:'/t/confidence', nav:'Crowned with Confidence',
-    h1:'Crowned with<br><em>Confidence</em>', months:'August', window:'Women\'s Month',
-    kicker:'Hair, work, worth',
-    lede:'The big chop. The workplace comment. The wedding day. The first time she wore it out. Stories about what our hair costs us — and what it gives back.',
-    hero:'thero--bleed', accentName:'Burnt amber',
-    pillars:['Hair at work','The big chop','Body & self','Speaking up'] },
+  { id:'kings', slug:'/t/kings', nav:'King\'s Corner', short:'King\'s Corner',
+    h1:'King\'s<br><em>Corner</em>', window:'Always on', months:'Evergreen',
+    kicker:'Men\'s hair & grooming',
+    lede:'Built for men\'s natural hair and grooming. Beard care, fade and taper trends, barber spotlights, hair-loss honesty, locs and waves — a corner that finally speaks to the guys.',
+    hero:'thero--offset',
+    pillars:['Beard care','Fades & tapers','Barber spotlights','Locs & waves'] },
 
-  { id:'healthy', slug:'/t/healthy', nav:'Healthy Hair Starts Here',
-    h1:'Healthy Hair<br><em>Starts Here</em>', months:'Always on', window:'Evergreen',
-    kicker:'The basics, done properly',
-    lede:'The evergreen library. Porosity, protein, scalp health, water hardness, hard truths about heat — checked by trichologists, written for real bathrooms and real budgets.',
-    hero:'thero--stack', accentName:'Olive',
-    pillars:['Know your hair','Scalp health','Growth & shedding','Ingredients decoded'] }
+  { id:'tradition', slug:'/t/tradition', nav:'Rooted in Tradition', short:'Rooted in Tradition',
+    h1:'Rooted in<br><em>Tradition</em>', window:'Always on', months:'Evergreen',
+    kicker:'Remedies, rituals & old wisdom',
+    lede:'Home remedies, traditions, hacks and the things gogo swore by. Kitchen-cupboard recipes checked against science, and the rituals worth keeping alive.',
+    hero:'thero--stack',
+    pillars:['Home remedies','Rituals','Hacks','Checked by science'] }
 ];
 const themeById = id => THEMES.find(t => t.id === id) || THEMES[0];
 
@@ -1295,11 +1470,11 @@ const ARTICLES = [
   A('a5','heritage','article','The salon on the corner has been open for 41 years','Auntie Fatima\'s in Athlone has braided three generations of the same family. We spent a Saturday inside.','Yusuf Adams','Athlone',6,{ tags:['Salons'] }),
   A('a6','heritage','sponsored','Sponsored: Nativechild on formulating for African hair, in Africa','How a Joburg-born brand reverse-engineered the ingredients our grandmothers already had in the kitchen.','Brand partner','Johannesburg',4,{ sponsor:'NATIVECHILD' }),
 
-  A('a7','protect','feature','Six months in braids: what your scalp is actually doing','We asked three trichologists the question everyone avoids. The answers changed how our editor styles her own hair.','Dr Anele Khumalo','Durban',10,{ hero:true, tags:['Expert'] }),
-  A('a8','protect','article','Too tight. How to tell your braider — without the awkwardness','The exact words to use, from stylists who would genuinely rather you said something.','Lerato Phiri','Tembisa',5),
-  A('a9','protect','article','Winter wash days: less often is not always safer','Cold weather advice that contradicts what you have been told, with the reasoning laid out.','Naledi Botha','Bloemfontein',6),
-  A('a10','protect','story','I wore a wig for a year to let my edges heal','A reader on hiding, healing, and the morning she left the house without it.','Reader story · Thandeka N.','Umlazi',5,{ reader:true }),
-  A('a11','protect','article','Take-down day: the 90-minute method that saves your length','Slow, oiled, sectioned. A stylist walks through the process she charges for — for free.','Bongi Mahlangu','Mbombela',7),
+  A('a7','hairhub','feature','Six months in braids: what your scalp is actually doing','We asked three trichologists the question everyone avoids. The answers changed how our editor styles her own hair.','Dr Anele Khumalo','Durban',10,{ hero:true, tags:['Expert'] }),
+  A('a8','hairhub','article','Too tight. How to tell your braider — without the awkwardness','The exact words to use, from stylists who would genuinely rather you said something.','Lerato Phiri','Tembisa',5),
+  A('a9','hairhub','article','Winter wash days: less often is not always safer','Cold weather advice that contradicts what you have been told, with the reasoning laid out.','Naledi Botha','Bloemfontein',6),
+  A('a10','hairhub','story','I wore a wig for a year to let my edges heal','A reader on hiding, healing, and the morning she left the house without it.','Reader story · Thandeka N.','Umlazi',5,{ reader:true }),
+  A('a11','hairhub','article','Take-down day: the 90-minute method that saves your length','Slow, oiled, sectioned. A stylist walks through the process she charges for — for free.','Bongi Mahlangu','Mbombela',7),
 
   A('a12','little','feature','Wash day with a four-year-old who hates wash day','A parent-tested routine built around 20-minute attention spans, cartoons and a spray bottle.','Chantelle Fortuin','Mitchells Plain',8,{ hero:true, tags:['Parenting'] }),
   A('a13','little','article','School rules and natural hair: know your rights','What the law actually says about hair policies in South African schools, in plain language.','Adv. Sipho Ndaba','Pretoria',9,{ tags:['Rights'] }),
@@ -1307,22 +1482,40 @@ const ARTICLES = [
   A('a15','little','story','My son asked why his hair does not move like the other boys','A father in Kimberley on the conversation he did not expect to have at age six.','Reader story · Tebogo R.','Kimberley',4,{ reader:true }),
   A('a16','little','sponsored','Sponsored: building a kids\' hair kit for under R350','A partner-supported guide to the five products that actually earn their place in the bathroom cupboard.','Brand partner','National',5,{ sponsor:'LITTLE ROOTS' }),
 
-  A('a17','generations','feature','Three women, one bathroom, sixty years of hair','A photo essay shot over one Sunday in a Chatsworth home, where the wash-day routine has never really changed.','Priya Naidoo','Chatsworth',11,{ hero:true, tags:['Photo essay'] }),
-  A('a18','generations','article','Gogo\'s remedies, checked by a dermatologist','Castor oil, aloe, amasi, petroleum jelly. Which ones hold up under science, and which ones are folklore.','Dr Anele Khumalo','Durban',9),
-  A('a19','generations','story','My mother relaxed my hair at seven. We finally spoke about it.','A reader on a difficult conversation, thirty years late, and the peace on the other side.','Reader story · Karabo S.','Rustenburg',6,{ reader:true }),
-  A('a20','generations','article','Going grey, staying crowned','Silver locs, silver twists, silver afros — and the women refusing to apologise for any of them.','Nomsa Dlamini','Cape Town',7),
+  A('a17','heritage','feature','Three women, one bathroom, sixty years of hair','A photo essay shot over one Sunday in a Chatsworth home, where the wash-day routine has never really changed.','Priya Naidoo','Chatsworth',11,{ hero:true, tags:['Photo essay'] }),
+  A('a18','tradition','article','Gogo\'s remedies, checked by a dermatologist','Castor oil, aloe, amasi, petroleum jelly. Which ones hold up under science, and which ones are folklore.','Dr Anele Khumalo','Durban',9),
+  A('a19','heritage','story','My mother relaxed my hair at seven. We finally spoke about it.','A reader on a difficult conversation, thirty years late, and the peace on the other side.','Reader story · Karabo S.','Rustenburg',6,{ reader:true }),
+  A('a20','heritage','article','Going grey, staying crowned','Silver locs, silver twists, silver afros — and the women refusing to apologise for any of them.','Nomsa Dlamini','Cape Town',7),
 
-  A('a21','confidence','feature','The big chop diaries: eight women, eight mirrors','We gave eight readers a camera on the day they cut it all off. This is what they said out loud.','Refilwe Mokoena','National',12,{ hero:true, tags:['Reader project'] }),
-  A('a22','confidence','article','"Is that your real hair?" and other questions at work','South African women on hair in the office, and the HR policies quietly changing because of them.','Lerato Phiri','Sandton',8),
-  A('a23','confidence','story','I wore my afro to my own wedding','A reader in Polokwane on family pressure, a stubborn aunt, and the photographs she now loves.','Reader story · Mpho L.','Polokwane',5,{ reader:true }),
-  A('a24','confidence','article','Teen mirrors: talking to your daughter about her hair','Psychologists on the language that builds confidence — and the throwaway comments that dent it.','Dr Palesa Sithole','Pretoria',7),
+  A('a21','hairhub','feature','The big chop diaries: eight women, eight mirrors','We gave eight readers a camera on the day they cut it all off. This is what they said out loud.','Refilwe Mokoena','National',12,{ hero:true, tags:['Reader project'] }),
+  A('a22','hairhub','article','"Is that your real hair?" and other questions at work','South African women on hair in the office, and the HR policies quietly changing because of them.','Lerato Phiri','Sandton',8),
+  A('a23','hairhub','story','I wore my afro to my own wedding','A reader in Polokwane on family pressure, a stubborn aunt, and the photographs she now loves.','Reader story · Mpho L.','Polokwane',5,{ reader:true }),
+  A('a24','hairhub','article','Teen mirrors: talking to your daughter about her hair','Psychologists on the language that builds confidence — and the throwaway comments that dent it.','Dr Palesa Sithole','Pretoria',7),
 
-  A('a25','healthy','feature','Porosity, honestly: the test that actually works','The floating-strand test is unreliable. Here is what trichologists use instead, and what to do with the answer.','Dr Anele Khumalo','Durban',9,{ hero:true, tags:['Science'] }),
-  A('a26','healthy','article','Your water is the problem: hard water across SA, mapped','Municipal water hardness by region, and what it is doing to your wash day.','Naledi Botha','National',8,{ tags:['Data'] }),
-  A('a27','healthy','article','Protein vs moisture: how to know which one you need','Two symptoms, two fixes, one very common mix-up.','Bongi Mahlangu','Mbombela',6),
-  A('a28','healthy','article','Reading an ingredients list in 60 seconds','The five words worth knowing, and the marketing terms that mean nothing at all.','Kim Petersen','Gqeberha',5),
-  A('a29','healthy','article','Shedding or breakage? A one-minute diagnosis','Look at the end of the strand. That is the whole test — and it changes your entire routine.','Dr Anele Khumalo','Durban',4),
-  A('a30','healthy','sponsored','Sponsored: what a R99 routine can realistically do','A partner-funded honest test of budget shelf staples, reviewed by our community panel.','Brand partner','National',6,{ sponsor:'UBUNTU BEAUTY' })
+  A('a25','hairhub','feature','Porosity, honestly: the test that actually works','The floating-strand test is unreliable. Here is what trichologists use instead, and what to do with the answer.','Dr Anele Khumalo','Durban',9,{ hero:true, tags:['Science'] }),
+  A('a26','hairhub','article','Your water is the problem: hard water across SA, mapped','Municipal water hardness by region, and what it is doing to your wash day.','Naledi Botha','National',8,{ tags:['Data'] }),
+  A('a27','hairhub','article','Protein vs moisture: how to know which one you need','Two symptoms, two fixes, one very common mix-up.','Bongi Mahlangu','Mbombela',6),
+  A('a28','hairhub','article','Reading an ingredients list in 60 seconds','The five words worth knowing, and the marketing terms that mean nothing at all.','Kim Petersen','Gqeberha',5),
+  A('a29','hairhub','article','Shedding or breakage? A one-minute diagnosis','Look at the end of the strand. That is the whole test — and it changes your entire routine.','Dr Anele Khumalo','Durban',4),
+  A('a30','hairhub','sponsored','Sponsored: what a R99 routine can realistically do','A partner-funded honest test of budget shelf staples, reviewed by our community panel.','Brand partner','National',6,{ sponsor:'UBUNTU BEAUTY' }),
+
+  // ── King's Corner ──
+  A('a31','kings','feature','The barber chair is where the men actually talk','A photo essay from three townships. What gets said between the clippers and the mirror — and why the chair matters.','Sipho Mthembu','Soweto',9,{ hero:true, tags:['Barbershop'] }),
+  A('a32','kings','article','Fade, taper or afro: a plain guide to asking for what you want','The vocabulary that gets you the cut you pictured, with reference photos for the chair.','Lwazi Dube','Durban',6,{ tags:['Grooming'] }),
+  A('a33','kings','article','Beard care for coarse, curly beards — the honest routine','Ingrowns, patchiness, the itch phase. What works on African beards specifically, from a barber of 18 years.','Riaan Adams','Cape Town',7,{ tags:['Beard'] }),
+  A('a34','kings','story','Losing my hairline at 26: what I wish someone had told me','A reader on the panic, the products that did nothing, and the decision that finally helped.','Reader story · Katlego M.','Kimberley',5,{ reader:true }),
+  A('a35','kings','article','Starting locs: the questions every man asks in month one','Retwisting, thinning, the awkward stage — a loctician answers the ones that fill his inbox.','Bandile Nkosi','Pietermaritzburg',8,{ tags:['Locs'] }),
+  A('a36','kings','article','360 waves: the truth about the process','Durags, brushing, moisture — separating the method from the marketing.','Lwazi Dube','Durban',6,{ tags:['Waves'] }),
+
+  // ── Rooted in Tradition ──
+  A('a37','tradition','feature','The kitchen-cupboard remedies our grandmothers swore by','Aloe, castor oil, amasi, black soap. We put six inherited remedies in front of a dermatologist.','Nomsa Dlamini','Cape Town',9,{ hero:true, tags:['Remedies'] }),
+  A('a38','tradition','article','Chebe powder, rice water, fenugreek: what the science says','Three viral "ancestral" length remedies, checked honestly. Two hold up. One does not.','Naledi Botha','National',7,{ tags:['Checked'] }),
+  A('a39','tradition','article','How to do a proper hot-oil treatment the old way','No microwave shortcuts. The method your aunt used, step by step, and why the order matters.','Refilwe Mokoena','Soweto',5,{ tags:['Ritual'] }),
+  A('a40','tradition','story','My gran washed hair with amasi. I laughed — then I tried it.','A reader on inherited scepticism, a fermented-milk rinse, and eating her words.','Reader story · Zanele P.','Mthatha',4,{ reader:true }),
+  A('a41','tradition','article','Sunday hair rituals: the practice worth keeping','Oiling, wrapping, sitting between your mother\'s knees. On slowing wash day down on purpose.','Priya Naidoo','Chatsworth',6,{ tags:['Ritual'] }),
+
+  // ── Little Crowns top-up ──
+  A('a42','little','article','Detangling a screaming toddler: a survival guide','Product, tool, technique and timing — the four things that turn the worst 20 minutes of the week around.','Chantelle Fortuin','Mitchells Plain',5,{ tags:['Wash day'] })
 ];
 const byTheme = id => ARTICLES.filter(a => a.theme === id);
 const artById = id => ARTICLES.find(a => a.id === id);
@@ -1370,13 +1563,17 @@ const SALONS = [
 /* CMS collections: videos, gallery, experts, testimonials, poll */
 const VIDEOS = [
   { id:'v1', t:'Inside Auntie Fatima\'s: 41 years of braiding', k:'Salon Visit', d:'8:12', theme:'heritage' },
-  { id:'v2', t:'The take-down method that saves your length', k:'Tutorial', d:'11:04', theme:'protect' },
+  { id:'v2', t:'The take-down method that saves your length', k:'Tutorial', d:'11:04', theme:'hairhub' },
   { id:'v3', t:'Wash day with a four-year-old', k:'Tutorial', d:'6:38', theme:'little' },
-  { id:'v4', t:'Dr Khumalo answers your scalp questions', k:'Expert', d:'14:22', theme:'healthy' },
-  { id:'v5', t:'Three generations, one bathroom', k:'Community Story', d:'9:47', theme:'generations' },
-  { id:'v6', t:'The big chop: eight women, one morning', k:'Community Story', d:'12:30', theme:'confidence' },
+  { id:'v4', t:'Dr Khumalo answers your scalp questions', k:'Expert', d:'14:22', theme:'hairhub' },
+  { id:'v5', t:'Three generations, one bathroom', k:'Community Story', d:'9:47', theme:'heritage' },
+  { id:'v6', t:'The big chop: eight women, one morning', k:'Community Story', d:'12:30', theme:'hairhub' },
   { id:'v7', t:'Doek folding, step by step', k:'Tutorial', d:'4:55', theme:'heritage' },
-  { id:'v8', t:'Transformation: from relaxed to coily in 18 months', k:'Transformation', d:'7:19', theme:'healthy' }
+  { id:'v8', t:'Transformation: from relaxed to coily in 18 months', k:'Transformation', d:'7:19', theme:'hairhub' },
+  { id:'v9', t:'Inside a Soweto barbershop on a Saturday', k:'Salon Visit', d:'9:03', theme:'kings' },
+  { id:'v10', t:'How to retwist your own locs', k:'Tutorial', d:'12:41', theme:'kings' },
+  { id:'v11', t:'Gran\'s amasi rinse, step by step', k:'Tutorial', d:'5:28', theme:'tradition' },
+  { id:'v12', t:'Six kitchen remedies, one dermatologist', k:'Expert', d:'15:10', theme:'tradition' }
 ];
 const GALLERY = [
   { id:'g1', c:'Zintle, 34 — Mthatha', t:'Twenty-three years of length' },
@@ -1422,18 +1619,18 @@ const QUIZ = {
       o:['Breakage and length','Dryness that never lifts','Scalp comfort','Time — I need a shorter routine'] }
   ],
   results:[
-    { t:'The Thirsty Crown', d:'High porosity, low moisture retention. Your hair drinks fast and loses it faster. Layering is your whole strategy — water, then cream, then a sealing oil, in that order, every time.', tags:['High porosity','Layer & seal','Weekly deep condition'], theme:'healthy' },
-    { t:'The Guarded Crown', d:'Low porosity with a resistant cuticle. Product sits on top rather than going in. Heat during conditioning and lighter formulas will do more for you than buying anything new.', tags:['Low porosity','Warm rinse','Lightweight leave-in'], theme:'healthy' },
-    { t:'The Protected Crown', d:'You are in long-wear styles most of the year. Your priority is not the hair you can see — it is the scalp underneath and the edges at the perimeter.', tags:['Scalp first','Tension watch','Take-down care'], theme:'protect' },
-    { t:'The Balanced Crown', d:'Your routine is largely working. The gains left are small and structural: satin at night, cooler water, and a protein treatment roughly once a season.', tags:['Maintain','Satin nights','Seasonal protein'], theme:'healthy' }
+    { t:'The Thirsty Crown', d:'High porosity, low moisture retention. Your hair drinks fast and loses it faster. Layering is your whole strategy — water, then cream, then a sealing oil, in that order, every time.', tags:['High porosity','Layer & seal','Weekly deep condition'], theme:'hairhub' },
+    { t:'The Guarded Crown', d:'Low porosity with a resistant cuticle. Product sits on top rather than going in. Heat during conditioning and lighter formulas will do more for you than buying anything new.', tags:['Low porosity','Warm rinse','Lightweight leave-in'], theme:'hairhub' },
+    { t:'The Protected Crown', d:'You are in long-wear styles most of the year. Your priority is not the hair you can see — it is the scalp underneath and the edges at the perimeter.', tags:['Scalp first','Tension watch','Take-down care'], theme:'hairhub' },
+    { t:'The Balanced Crown', d:'Your routine is largely working. The gains left are small and structural: satin at night, cooler water, and a protein treatment roughly once a season.', tags:['Maintain','Satin nights','Seasonal protein'], theme:'hairhub' }
   ]
 };
 
 const FOOTER_COLS = [
-  { h:'Editorial themes', l:THEMES.map(t => [t.nav, '#' + t.slug]) },
-  { h:'Tools', l:[['Product Guide','#/products'],['Salon Finder','#/salons'],['Discover Your Crown','#/#quiz'],['Ask the Expert','#/community'],['Wash Day Planner','#/community']] },
-  { h:'Community', l:[['Reader Stories','#/community'],['Community Gallery','#/community'],['Submit your story','#/community'],['Poll of the week','#/community'],['Newsletter','#/community']] },
-  { h:'Partner with us', l:[['Advertise','#/'],['Sponsor a hub','#/'],['Salon listings','#/salons'],['Competitions','#/'],['Media kit','#/']] }
+  { h:'Explore', l:THEMES.map(t => [t.nav, '#' + t.slug]) },
+  { h:'More', l:[['Find a Stylist','#/stylist'],['Marketplace','#/market'],['Watch','#/watch'],['Events','#/events'],['Discover Your Crown','#/#quiz']] },
+  { h:'Community', l:[['Crown Stories','#/community'],['Community Gallery','#/community'],['Share Your Story','#/community'],['Ask the Expert','#/community'],['The Crown Letter','#/community']] },
+  { h:'Partner with us', l:[['Advertise','#/'],['Sponsor a hub','#/'],['Stylist listings','#/stylist'],['Competitions','#/events'],['Media kit','#/']] }
 ];
 
 /* ─────────────── 3. COMPONENTS ─────────────── */
@@ -1534,6 +1731,15 @@ function galleryBlock(items) {
   </div>`;
 }
 
+function shareRow(label = 'Share') {
+  const nets = [['fa-brands fa-facebook-f','Facebook'],['fa-brands fa-x-twitter','X'],
+    ['fa-brands fa-whatsapp','WhatsApp'],['fa-brands fa-pinterest-p','Pinterest'],['fa-solid fa-link','Copy link']];
+  return `<div class="sharerow" data-spec="ShareRow">
+    <span class="sharerow__l">${esc(label)}</span>
+    ${nets.map(([ic,n]) => `<button class="sharebtn" data-share="${n}" aria-label="Share on ${n}"><i class="${ic}"></i></button>`).join('')}
+  </div>`;
+}
+
 function newsletter() {
   return `<section class="sec"><div class="wrap">
     <div class="news rv" data-comm="Newsletter sponsorship · single-brand takeover">
@@ -1606,82 +1812,64 @@ function pageHome(themeId) {
   const latest = ARTICLES.filter(a => !a.hero).slice(0, 8);
   const trending = [...ARTICLES].sort((a, b) => hash(b.id) - hash(a.id)).slice(0, 6);
   const readers = ARTICLES.filter(a => a.reader);
-  const cal = CALENDAR;
 
   return `
   <div class="themeband"></div>
 
-  <!-- HERO -->
-  <section class="hero" data-spec="HomeHero · theme-reactive · CMS: featured_theme">
-    <svg class="hero__coil" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      ${[18,26,34,42,50].map(r => `<circle cx="50" cy="50" r="${r}" stroke="currentColor" stroke-width=".4"/>`).join('')}
-    </svg>
-    <div class="wrap hero__in">
-      <div>
-        <span class="hero__ribbon">Now featured <b>${esc(t.window)}</b></span>
-        <h1><span class="ln"><span style="animation-delay:.05s">Every crown</span></span>
-            <span class="ln"><span style="animation-delay:.16s">has a <em>story</em>.</span></span>
-            <span class="ln"><span style="animation-delay:.27s">Tell us yours.</span></span></h1>
-        <p class="hero__lede">The Crown Project is a permanent home for South African hair — textured, braided, loc'd, wrapped, greying, growing. Built inside your community newspaper, and it does not pack up when the month ends.</p>
-        <div class="hero__cta">
-          <a class="btn btn--solid" href="#${t.slug}">Enter ${esc(t.nav)} <i class="fa-solid fa-arrow-right"></i></a>
-          <button class="btn btn--ghost" data-open="submit"><i class="fa-solid fa-feather"></i> Share your crown</button>
-        </div>
-        <div class="hero__stats">
-          <div class="hero__stat"><b>6</b><span>Editorial themes</span></div>
-          <div class="hero__stat"><b>340+</b><span>Stories &amp; growing</span></div>
-          <div class="hero__stat"><b>1&nbsp;200</b><span>Salons listed</span></div>
-          <div class="hero__stat"><b>Forever</b><span>Nothing archived away</span></div>
+  <!-- HERO — new masthead. Both look-and-feel options share this markup;
+       the theme skin (data-look a|b) changes colour, image treatment and density. -->
+  <section class="chero" data-spec="HomeHero · module: hero_masthead · CMS-editable copy + 4 feature tiles">
+    <span class="chero__deco chero__deco--scribble" aria-hidden="true">${scribble()}</span>
+    <span class="chero__deco chero__deco--dots" aria-hidden="true">${dots()}</span>
+    <div class="wrap chero__in">
+      <div class="chero__copy rv">
+        <p class="chero__eyebrow">Every texture. Every story. Every crown.</p>
+        <h1 class="chero__h1">Celebrate your <em>heritage.</em><br>Wear your <em>crown.</em></h1>
+        <p class="chero__lede">Your home for haircare, heritage, community and confidence. Inspiration, stories and expert advice for every crown.</p>
+        <div class="chero__cta">
+          <a class="btn btn--solid" href="#/t/hairhub">Explore the Hair Hub <i class="fa-solid fa-arrow-right"></i></a>
+          <button class="btn btn--ghost" data-open="submit">Share Your Crown <i class="fa-regular fa-gem"></i></button>
+          <button class="btn btn--link" data-open="subscribe"><i class="fa-regular fa-envelope"></i> Subscribe</button>
         </div>
       </div>
-      <div class="hero__art rv">
-        <span class="hero__caption">Photography — community-sourced</span>
-        <div class="hero__frame">${ph('hero-' + themeId, 'Hero portrait · 5:6.4 arch crop')}</div>
-        <div class="hero__badge"><b>“It grew back. So did I.”</b><span>Thandeka, 29 — Umlazi</span></div>
+
+      <div class="chero__art rv rv-d2">
+        <span class="chero__halo" aria-hidden="true"></span>
+        <div class="chero__img">${ph('hero-crowns', 'Hero · 720×560', 'ph--fill')}</div>
+        <div class="chero__tiles" data-spec="4 feature tiles · each links to a hub">
+          ${[
+            ['fa-solid fa-bottle-droplet','Hair Hub','Care tips, routines &amp; expert advice','#/t/hairhub'],
+            ['fa-solid fa-leaf','Rooted in Tradition','Remedies, rituals &amp; old wisdom','#/t/tradition'],
+            ['fa-regular fa-user','Crown Stories','Real people, real stories','#/community'],
+            ['fa-solid fa-location-dot','Find a Stylist','Salons, barbers &amp; experts near you','#/stylist']
+          ].map(([ic,h,c,href]) => `<a class="ctile" href="${href}">
+            <span class="ctile__ic"><i class="${ic}"></i></span>
+            <b class="ctile__h">${h}</b><span class="ctile__c">${c}</span></a>`).join('')}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- LEADERBOARD -->
-  <div class="wrap" style="margin-top:-10px">${ad('Leaderboard · 970×250', 'Homepage above-the-fold display inventory', 'ad--lb')}</div>
-
-  <!-- THE YEAR OF CROWNS -->
-  <section class="year" data-spec="SeasonalScheduler · CMS: seasonal_schedule">
-    <div class="wrap year__in">
-      <div class="year__head rv">
-        <p class="eyebrow" style="color:var(--accent-soft);justify-content:center">The platform, across a year</p>
-        <h2>The homepage changes.<br>The content never disappears.</h2>
-        <span class="rule"></span>
-        <p>Each season a different theme takes the front page. Everything published before it stays permanently live, permanently searchable, permanently sellable. Tap a month to see the homepage change.</p>
-      </div>
-      <div class="year__track" id="yearTrack">
-        ${cal.map(c => { const th = themeById(c.theme); return `
-          <button class="ycard ${c.theme === themeId ? 'is-on' : ''}" data-season="${c.theme}"
-            style="--th:${themeVar(c.theme)}">
-            <span class="ycard__dot"></span>
-            <span class="ycard__m">${c.m}</span>
-            <span class="ycard__t">${esc(th.nav)}</span>
-            <span class="ycard__d">${esc(c.note)}</span>
-          </button>`; }).join('')}
-      </div>
-      <p class="year__note">Adding a seventh theme is <b>one CMS entry</b> — no redesign, no rebuild.</p>
-    </div>
-  </section>
-
-  <!-- FEATURED STORY -->
-  <section class="sec"><div class="wrap">
-    <div class="spread">
-      <a href="#/a/${hero.id}" class="spread__art rv">${ph(hero.id + 'sp', 'Feature photography · 16:11')}</a>
-      <div class="rv rv-d2">
-        <p class="eyebrow">Featured story · ${esc(t.nav)}</p>
-        <h3>${esc(hero.title)}</h3>
-        <p class="lede">${esc(hero.dek)}</p>
-        <div class="spread__meta">
-          <span class="spread__by">${avatar(hero.author)}<b>${esc(hero.author)}</b></span>
-          <i class="dot" style="width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.4"></i>
-          <span>${esc(hero.town)}</span><span>· ${hero.mins} min read</span>
-        </div>
-        <a class="btn btn--ink" style="margin-top:24px" href="#/a/${hero.id}">Read the feature <i class="fa-solid fa-arrow-right"></i></a>
+  <!-- FEATURED + EDITOR'S PICKS — compact, less scroll -->
+  <section class="sec sec--flushtop"><div class="wrap">
+    <div class="homelead">
+      <a href="#/a/${hero.id}" class="homelead__main rv" data-spec="Featured · module: lead_story">
+        <span class="homelead__img">${ph(hero.id + 'lead','Lead · 720×460','ph--dim ph--fill')}</span>
+        <span class="homelead__body">
+          <span class="chip chip--gold" style="align-self:flex-start"><i class="fa-solid fa-star"></i> Editor's Choice</span>
+          <span class="homelead__kick">${esc(t.nav)}</span>
+          <b class="homelead__t">${esc(hero.title)}</b>
+          <span class="homelead__ex">${esc(hero.dek)}</span>
+          <span class="homelead__meta">${esc(hero.author)} · ${esc(hero.town)} · ${hero.mins} min</span>
+        </span>
+      </a>
+      <div class="homelead__side" data-spec="Editor's picks · module: pick_list">
+        <p class="eyebrow">Editor's choice</p>
+        ${latest.slice(0,4).map((a,i)=>`<a href="#/a/${a.id}" class="minirow rv rv-d${i}">
+          <span class="minirow__img">${ph(a.id+'mini','96×96')}</span>
+          <span class="minirow__b"><span class="minirow__k">${esc(themeById(a.theme).nav)}</span>
+            <span class="minirow__t">${esc(a.title)}</span></span></a>`).join('')}
+        <a class="btn btn--ghost btn--sm" href="#/t/hairhub" style="margin-top:6px">More stories <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
   </div></section>
@@ -1774,10 +1962,9 @@ function pageHome(themeId) {
 }
 
 function themeVar(id) {
-  return { heritage:'#1F5FA8', protect:'#12566E', little:'#4A8FD4',
-           generations:'#2A3F77', confidence:'#0E6E86', healthy:'#2C6E8F' }[id] || '#1F5FA8';
+  return { heritage:'#1F5FA8', little:'#4A8FD4', hairhub:'#12566E',
+           kings:'#17334F', tradition:'#2C6E8F' }[id] || '#1F5FA8';
 }
-
 /* ── TOPIC HUB — one template, six distinct worlds ── */
 function topicHero(t) {
   const inner = `
@@ -1824,8 +2011,9 @@ function topicHero(t) {
 function pageTopic(id) {
   const t = themeById(id);
   const arts = byTheme(id);
-  const hero = arts.find(a => a.hero) || arts[0];
-  const rest = arts.filter(a => a !== hero);
+  const fallback = ARTICLES.filter(a => a.theme !== id);
+  const hero = arts.find(a => a.hero) || arts[0] || fallback[0];
+  const rest = (arts.length > 1 ? arts.filter(a => a !== hero) : fallback.slice(0, 6));
   const readers = arts.filter(a => a.reader);
   const vids = VIDEOS.filter(v => v.theme === id).concat(VIDEOS.filter(v => v.theme !== id)).slice(0, 4);
   const others = THEMES.filter(x => x.id !== id).slice(0, 3);
@@ -2165,6 +2353,66 @@ function pageVideos() {
   `;
 }
 
+
+/* ── EVENTS ── */
+const EVENTS = [
+  { id:'ev1', t:'Crown Market · Cape Town', d:'Sat 14 Sep', town:'Company\'s Garden', kind:'Market', spots:'Free entry' },
+  { id:'ev2', t:'Braiding masterclass with Auntie Fatima', d:'Sun 22 Sep', town:'Athlone', kind:'Workshop', spots:'40 seats' },
+  { id:'ev3', t:'King\'s Corner barber battle', d:'Sat 5 Oct', town:'Soweto', kind:'Live event', spots:'Ticketed' },
+  { id:'ev4', t:'Big Chop support circle', d:'Wed 9 Oct', town:'Online', kind:'Meetup', spots:'Register free' },
+  { id:'ev5', t:'Little Crowns wash-day workshop', d:'Sat 19 Oct', town:'Mitchells Plain', kind:'Workshop', spots:'Parents + kids' },
+  { id:'ev6', t:'Heritage hair photo walk', d:'Sun 27 Oct', town:'Durban', kind:'Community', spots:'Bring a camera' }
+];
+function pageEvents() {
+  return `
+  <div class="themeband"></div>
+  <section class="thero thero--stack" data-spec="EventsHero">
+    <div class="wrap thero__in">
+      <p class="eyebrow">What's happening</p><h1>Crown<br><em>Events</em></h1>
+      <p class="thero__lede">Markets, masterclasses, barber battles and meetups — in your community and online. Hosting one? We list community events free.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:center">
+        <button class="btn btn--solid" data-open="event">Submit an event</button>
+        <button class="btn btn--ghost" data-open="subscribe">Get the events letter</button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap" style="margin-top:34px">${ad('Leaderboard · 970×250','Events hub display inventory','ad--lb')}</div>
+  <section class="sec"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Upcoming</p><h2>On the calendar</h2></div>
+      <div class="sechead__r"><div class="tabs" id="evTabs">
+        <button class="tab is-on" data-evf="All">All</button>
+        <button class="tab" data-evf="Workshop">Workshops</button>
+        <button class="tab" data-evf="Market">Markets</button>
+        <button class="tab" data-evf="Community">Community</button>
+      </div></div></div>
+    <div class="grid g3" id="evGrid">${EVENTS.map(evCard).join('')}</div>
+  </div></section>
+  <section class="sec sec--tint"><div class="wrap">
+    <div class="ad ad--native rv" style="min-height:auto;place-items:stretch;text-align:left"
+         data-comm="Event sponsorship · title partner + on-site activation">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;width:100%">
+        <i class="fa-solid fa-calendar-star" style="font-size:22px;color:var(--accent)"></i>
+        <div style="flex:1;min-width:220px"><b>Sponsor an event</b>
+          <span>Title a Crown Market, fund a workshop series or host a competition — with on-site activation and a follow-up story in the community paper.</span></div>
+        <button class="btn btn--solid btn--sm">Partner brief</button>
+      </div></div>
+  </div></section>
+  ${newsletter()}
+  `;
+}
+function evCard(e) {
+  return `<article class="card rv" data-spec="EventCard">
+    <a class="card__img" style="aspect-ratio:16/10" href="#/events">${ph(e.id + e.t,'Event · 480×300')}
+      </a>
+    <div class="card__body">
+      <span class="card__kick">${esc(e.kind)} · ${esc(e.d)}</span>
+      <h3 class="card__title">${esc(e.t)}</h3>
+      <div class="card__meta"><i class="fa-solid fa-location-dot"></i><span>${esc(e.town)}</span>
+        <i class="dot"></i><span>${esc(e.spots)}</span></div>
+      <button class="btn btn--ghost btn--sm" data-open="event" style="margin-top:12px;align-self:flex-start">Register / add to calendar</button>
+    </div></article>`;
+}
+
 /* ── ARTICLE READER ── */
 function pageArticle(id) {
   const a = artById(id); if (!a) return pageHome(STATE.season);
@@ -2181,9 +2429,7 @@ function pageArticle(id) {
         <p class="lede" style="font-size:19px">${esc(a.dek)}</p>
         <div class="art__meta" style="margin-top:26px">
           ${avatar(a.author)}<b>${esc(a.author)}</b><span>· ${esc(a.town)}</span><span>· ${a.mins} min read</span>
-          <span style="margin-left:auto;display:flex;gap:8px">
-            <button class="iconbtn" data-share aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
-            <button class="iconbtn" data-save aria-label="Save"><i class="fa-regular fa-bookmark"></i></button></span>
+          <span style="margin-left:auto">${shareRow('Share this')}</span>
         </div>
         ${a.kind === 'sponsored' ? `<div class="ad ad--native" style="min-height:auto;margin-bottom:26px" data-comm="Sponsored content disclosure"><div><b>Sponsored by ${esc(a.sponsor)}</b><span>Produced with a commercial partner. Editorial standards apply.</span></div></div>` : ''}
         <p class="drop">Placeholder body copy. In production this renders the CMS rich-text field, supporting pull quotes, inline images with captions, embedded video, related-article cards, expert callouts and inline product modules — all of which are shown below as live components.</p>
@@ -2192,9 +2438,13 @@ function pageArticle(id) {
         <p>Below the pull quote the reader hits the first in-article advertising slot. It sits after the third paragraph, is lazy-loaded, and is the only interruption before the halfway mark.</p>
         ${ad('In-article MPU · 300×250','Post-paragraph-3 placement · viewability optimised')}
         <p style="margin-top:26px">The remainder of the article continues here, followed by the reader-response module, the related-content rail and the theme navigation. Readers who reach the end of an article see a prompt to submit their own story — the loop that keeps the platform fed.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)">
-          <button class="btn btn--solid" data-open="submit"><i class="fa-solid fa-feather"></i> Share your story</button>
-          <button class="btn btn--ghost" data-open="expert">Ask a follow-up question</button>
+        <div style="margin-top:30px;padding-top:24px;border-top:1px solid var(--line)">
+          ${shareRow('Enjoyed this? Share it')}
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <button class="btn btn--solid" data-open="submit"><i class="fa-solid fa-feather"></i> Share your story</button>
+            <button class="btn btn--ghost" data-open="expert">Ask a follow-up question</button>
+            <button class="btn btn--link" data-open="subscribe"><i class="fa-regular fa-envelope"></i> Subscribe</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2209,7 +2459,7 @@ function pageArticle(id) {
 }
 
 /* ─────────────── 5. ROUTER ─────────────── */
-const STATE = { season:'heritage', route:'/', quizStep:0, quizScore:[0,0,0,0], pSort:'pick' };
+const STATE = { season:'heritage', route:'/', quizStep:0, quizScore:[0,0,0,0], pSort:'pick', look:'a' };
 
 function routeOf() { return (location.hash || '#/').slice(1); }
 
@@ -2220,10 +2470,14 @@ function render() {
 
   if (r.startsWith('/t/'))          { const id = r.slice(3); theme = id;          html = pageTopic(id); }
   else if (r.startsWith('/a/'))     { const a = artById(r.slice(3)); theme = a ? a.theme : STATE.season; html = pageArticle(r.slice(3)); }
-  else if (r.startsWith('/products')){ theme = 'products';  html = pageProducts(); }
-  else if (r.startsWith('/salons'))  { theme = 'salons';    html = pageSalons(); }
+  else if (r.startsWith('/market'))  { theme = 'market';    html = pageProducts(); }
+  else if (r.startsWith('/products')){ theme = 'market';    html = pageProducts(); }
+  else if (r.startsWith('/stylist')) { theme = 'stylist';   html = pageSalons(); }
+  else if (r.startsWith('/salons'))  { theme = 'stylist';   html = pageSalons(); }
   else if (r.startsWith('/community')){theme = 'community'; html = pageCommunity(); }
-  else if (r.startsWith('/videos'))  { theme = 'videos';    html = pageVideos(); }
+  else if (r.startsWith('/watch'))   { theme = 'watch';     html = pageVideos(); }
+  else if (r.startsWith('/videos'))  { theme = 'watch';     html = pageVideos(); }
+  else if (r.startsWith('/events'))  { theme = 'events';    html = pageEvents(); }
   else                               { theme = STATE.season; html = pageHome(STATE.season); }
 
   document.documentElement.setAttribute('data-theme', theme);
@@ -2246,6 +2500,14 @@ function render() {
 
 /* ─────────────── 6. BEHAVIOUR ─────────────── */
 let io;
+function stampDims() {
+  $$('.ph').forEach(p => {
+    const d = p.querySelector('[data-dim]'); if (!d) return;
+    const w = Math.round(p.clientWidth), h = Math.round(p.clientHeight);
+    if (w && h) d.textContent = w + '×' + h;
+  });
+}
+
 function reveal() {
   if (io) io.disconnect();
   io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
@@ -2420,6 +2682,31 @@ function toast(msg, icon = 'fa-circle-check') {
 }
 
 const MODALS = {
+  subscribe: () => `<div class="modal__pad">
+    <p class="eyebrow">The Crown Letter</p>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);margin-bottom:10px">Subscribe free</h2>
+    <p class="lede" style="margin-bottom:22px">One story, one expert answer, one reader crown and one thing worth trying this weekend. Every Thursday.</p>
+    <div class="grid g2" style="gap:14px">
+      <div class="field"><label>First name</label><input placeholder="Your name"></div>
+      <div class="field"><label>Email</label><input type="email" placeholder="your@email.co.za"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label>Most interested in</label>
+      <select>${THEMES.map(t => `<option>${esc(t.nav)}</option>`).join('')}<option>Everything</option></select></div>
+    <button class="btn btn--solid" style="margin-top:20px" data-submit="You're subscribed to The Crown Letter">Subscribe</button>
+    <p style="font-size:12px;color:var(--ink-3);margin-top:12px" data-comm="Newsletter sponsorship · single-brand takeover">Newsletter presented by Nativechild — sponsor slot.</p>
+  </div>`,
+  event: () => `<div class="modal__pad">
+    <p class="eyebrow">Community events</p>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);margin-bottom:10px">Submit an event</h2>
+    <p class="lede" style="margin-bottom:22px">Markets, workshops, meetups and salon open days. Community listings are free.</p>
+    <div class="grid g2" style="gap:14px">
+      <div class="field"><label>Event name</label><input></div>
+      <div class="field"><label>Date</label><input placeholder="e.g. Sat 14 Sep"></div>
+      <div class="field"><label>Town</label><input></div>
+      <div class="field"><label>Type</label><select><option>Workshop</option><option>Market</option><option>Live event</option><option>Meetup</option><option>Community</option></select></div>
+    </div>
+    <button class="btn btn--solid" style="margin-top:20px" data-submit="Event submitted for listing">Submit event</button>
+  </div>`,
   submit: () => `<div class="modal__pad">
     <p class="eyebrow">Share your crown</p>
     <h2 style="font-size:clamp(26px,3.4vw,38px);margin-bottom:10px">Tell us your hair story</h2>
@@ -2519,11 +2806,11 @@ function runSearch(q) {
     ...ARTICLES.filter(a => (a.title + a.dek + a.author + a.town).toLowerCase().includes(s))
       .map(a => ({ k:'Story', t:a.title, m:themeById(a.theme).nav, h:'#/a/' + a.id })),
     ...PRODUCTS.filter(p => (p.name + p.brand + p.need).toLowerCase().includes(s))
-      .map(p => ({ k:'Product', t:p.brand + ' — ' + p.name, m:p.need, h:'#/products' })),
+      .map(p => ({ k:'Marketplace', t:p.brand + ' — ' + p.name, m:p.need, h:'#/market' })),
     ...SALONS.filter(x => (x.name + x.town + x.prov + x.spec.join()).toLowerCase().includes(s))
-      .map(x => ({ k:'Salon', t:x.name, m:x.town + ', ' + x.prov, h:'#/salons' })),
-    ...VIDEOS.filter(v => v.t.toLowerCase().includes(s)).map(v => ({ k:'Video', t:v.t, m:v.k, h:'#/videos' })),
-    ...THEMES.filter(t => t.nav.toLowerCase().includes(s)).map(t => ({ k:'Theme hub', t:t.nav, m:t.window, h:'#' + t.slug }))
+      .map(x => ({ k:'Stylist', t:x.name, m:x.town + ', ' + x.prov, h:'#/stylist' })),
+    ...VIDEOS.filter(v => v.t.toLowerCase().includes(s)).map(v => ({ k:'Watch', t:v.t, m:v.k, h:'#/watch' })),
+    ...THEMES.filter(t => t.nav.toLowerCase().includes(s)).map(t => ({ k:'Hub', t:t.nav, m:t.window, h:'#' + t.slug }))
   ].slice(0, 12);
   box.innerHTML = hits.length
     ? hits.map(h => `<a class="sres" href="${h.h}" data-searchgo><span class="sres__k">${h.k}</span>
@@ -2533,7 +2820,7 @@ function runSearch(q) {
 
 /* ─────────────── MOUNT (per route) ─────────────── */
 function mount() {
-  reveal(); mountRails(); mountAccordion(); renderQuiz(); mountProducts(); mountSalons();
+  reveal(); requestAnimationFrame(stampDims); mountRails(); mountAccordion(); renderQuiz(); mountProducts(); mountSalons();
 
   // Season switcher on homepage
   $$('[data-season]').forEach(b => b.addEventListener('click', () => {
@@ -2573,9 +2860,21 @@ function mount() {
     toast('Vote counted — thanks for weighing in', 'fa-check');
   }));
 
+  $$('[data-evf]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-evf]').forEach(x => x.classList.remove('is-on')); b.classList.add('is-on');
+    const v = b.dataset.evf;
+    $('#evGrid').innerHTML = (v === 'All' ? EVENTS
+      : EVENTS.filter(e => e.kind === v || (v === 'Community' && ['Community','Meetup'].includes(e.kind)))).map(evCard).join('')
+      || `<p style="color:var(--ink-3)">Nothing listed under ${esc(v)} yet.</p>`;
+    reveal(); bindTiles();
+  }));
+
   bindTiles();
   $$('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openModal(b.dataset.open); }));
-  $$('[data-share]').forEach(b => b.addEventListener('click', () => toast('Link copied to clipboard', 'fa-link')));
+  $$('[data-share]').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.share || 'Link';
+    toast(n === 'Copy link' ? 'Link copied to clipboard' : `Sharing to ${n}…`, n === 'Copy link' ? 'fa-link' : 'fa-share-nodes');
+  }));
   $$('[data-save]').forEach(b => b.addEventListener('click', () => toast('Saved to your reading list', 'fa-bookmark')));
   $$('[data-sub]').forEach(b => b.addEventListener('click', () => toast('You are subscribed to The Crown Letter', 'fa-envelope')));
 }
@@ -2602,6 +2901,13 @@ function syncNav(scrollActiveIntoView) {
   }
 }
 
+
+function applyLook(look) {
+  STATE.look = look;
+  document.documentElement.setAttribute('data-look', look);
+  $$('.themetgl__opt').forEach(o => o.classList.toggle('is-on', o.dataset.look === look));
+}
+
 /* ─────────────── 7. GLOBAL INIT ─────────────── */
 function init() {
   // Footer + drawer nav built from the same model as the header
@@ -2612,10 +2918,18 @@ function init() {
   $('#seasonSel').innerHTML = THEMES.map(t =>
     `<option value="${t.id}" ${t.id === STATE.season ? 'selected' : ''}>${esc(t.nav)} — ${esc(t.window)}</option>`).join('');
 
+  // Look-and-feel toggle (the A/B design options)
+  applyLook(STATE.look);
+  $('#themeToggle').addEventListener('click', () => {
+    const next = STATE.look === 'a' ? 'b' : 'a';
+    applyLook(next);
+    toast(next === 'a' ? 'Option A — Light & Airy' : 'Option B — Bold & Modern', 'fa-wand-magic-sparkles');
+  });
+
   // Nav rail
   const navEl = $('#nav');
   navEl.addEventListener('scroll', () => syncNav(false), { passive:true });
-  addEventListener('resize', () => syncNav(false));
+  addEventListener('resize', () => { syncNav(false); stampDims(); });
   const nudge = dir => navEl.scrollBy({ left: dir * navEl.clientWidth * .6, behavior:'smooth' });
   $('#navPrev').addEventListener('click', () => nudge(-1));
   $('#navNext').addEventListener('click', () => nudge(1));
@@ -2687,7 +3001,7 @@ function init() {
 
   addEventListener('hashchange', render);
   render();
-  setTimeout(() => toast('Open the console, bottom right, to switch seasons and reveal ad slots', 'fa-sliders'), 1400);
+  setTimeout(() => toast('Toggle A / B in the header to switch design options', 'fa-wand-magic-sparkles'), 1400);
 }
 document.addEventListener('DOMContentLoaded', init);
 
